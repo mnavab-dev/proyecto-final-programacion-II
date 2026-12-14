@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+    <h1 th:text="${pokemon.nombre}"></h1>
+
+    <p>Número: <span th:text="${pokemon.id}"></span></p>
+
+    <img th:if="${pokemon.imagen != null}"
+         th:src="${pokemon.imagen}" alt="Pokémon" width="180">
+
+    <img th:if="${pokemon.imagenShiny != null}"
+         th:src="${pokemon.imagenShiny}" alt="Pokémon Shiny" width="180">
+
+    <h2>Características</h2>
+
+    <p>Altura: <span th:text="${pokemon.altura}"></span> m</p>
+    <p>Peso: <span th:text="${pokemon.peso}"></span> kg</p>
+    <p>Experiencia base: <span th:text="${pokemon.experienciaBase}"></span></p>
+
+    <h2>Tipos</h2>
+
+    <ul>
+        <li th:each="tipo : ${pokemon.tipos}"
+            th:text="${tipo}"></li>
+    </ul>
+
+    <h2>Estadísticas</h2>
+
+    <div th:each="stat : ${pokemon.estadisticas}">
+
+        <span th:text="${stat.nombre}"></span>
+
+        <progress th:value="${stat.valor}" max="255"></progress>
+
+        <span th:text="${stat.valor}"></span>
+
+    </div>
+
+    <h2>Habilidades</h2>
+
+    <ul>
+        <li th:each="habilidad : ${pokemon.habilidades}">
+            <span th:text="${habilidad.nombre}"></span>
+            <span th:if="${habilidad.oculta}">(Oculta)</span>
+        </li>
+    </ul>
+
+    <section th:if="${pokemon.especie != null}">
+
+        <h2>Información de especie</h2>
+
+        <p>Categoría: <span th:text="${pokemon.especie.categoria}"></span></p>
+        <p>Generación: <span th:text="${pokemon.especie.generacion}"></span></p>
+        <p>Región asociada a su generación: <span th:text="${pokemon.especie.region}"></span></p>
+        <p>Hábitat: <span th:text="${pokemon.especie.habitat ?: 'No disponible'}"></span></p>
+        <p>Color: <span th:text="${pokemon.especie.color}"></span></p>
+        <p>Forma: <span th:text="${pokemon.especie.forma}"></span></p>
+        <p>Tasa de captura: <span th:text="${pokemon.especie.tasaCaptura}"></span></p>
+
+        <p>Legendario:
+            <span th:text="${pokemon.especie.legendario ? 'Sí' : 'No'}"></span>
+        </p>
+
+        <p>Mítico:
+            <span th:text="${pokemon.especie.mitico ? 'Sí' : 'No'}"></span>
+        </p>
+
+        <h3>Grupos huevo</h3>
+
+        <ul>
+            <li th:each="grupo : ${pokemon.especie.gruposHuevo}"
+                th:text="${grupo}"></li>
+        </ul>
+
+    </section>
+
+    <h2>Movimientos</h2>
+
+    <p>Cantidad: <span th:text="${pokemon.cantidadMovimientos}"></span></p>
+
+    <ul>
+        <li th:each="movimiento, estado : ${pokemon.movimientos}"
+            th:if="${estado.index < 10}"
+            th:text="${movimiento}"></li>
+    </ul>
+
+</body>
+</html>

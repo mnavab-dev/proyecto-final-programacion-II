@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <h1>Pokédex Digital</h1>
+
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/explorar}">Explorar</a>
+        <a th:href="@{/aleatorios}">Consulta aleatoria</a>
+        <a th:href="@{/favoritos}">Favoritos</a>
+        <a th:href="@{/historial}">Historial</a>
+    </nav>
+
+    <h2>Buscar Pokémon</h2>
+
+    <form th:action="@{/buscar}" method="get">
+
+        <input type="text" name="identificador"
+               placeholder="Nombre o número" required>
+
+        <button type="submit">Buscar</button>
+
+    </form>
+
+    <p th:if="${error != null}" th:text="${error}"></p>
+
+</body>
+</html>
