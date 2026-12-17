@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de consultas</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <h1>Historial de consultas</h1>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+    <form th:action="@{/historial}" method="get">
+
+        <input type="text" name="nombre"
+               placeholder="Nombre del Pokémon"
+               th:value="${nombre}">
+
+        <button type="submit">Buscar</button>
+
+    </form>
+
+    <form th:action="@{/historial}" method="get">
+
+        <input type="text" name="tipo"
+               placeholder="Tipo, ejemplo: fire"
+               th:value="${tipo}">
+
+        <button type="submit">Filtrar por tipo</button>
+
+    </form>
+
+    <a th:href="@{/historial}">Limpiar filtros</a>
+
+    <p th:if="${consultas.isEmpty()}">
+        No hay consultas registradas.
+    </p>
+
+    <div th:each="consulta : ${consultas}">
+
+        <h2 th:text="${consulta.nombre}"></h2>
+
+        <p>Número: <span th:text="${consulta.pokemonId}"></span></p>
+
+        <img th:if="${consulta.imagen != null}"
+             th:src="${consulta.imagen}"
+             th:alt="${consulta.nombre}"
+             width="120">
+
+        <p>Tipos:</p>
+
+        <ul>
+            <li th:each="tipoPokemon : ${consulta.tipos}"
+                th:text="${tipoPokemon}"></li>
+        </ul>
+
+        <p>Generación:
+            <span th:text="${consulta.generacion}"></span>
+        </p>
+
+        <p>Altura: <span th:text="${consulta.altura}"></span> m</p>
+
+        <p>Peso: <span th:text="${consulta.peso}"></span> kg</p>
+
+        <p>Experiencia base:
+            <span th:text="${consulta.experienciaBase}"></span>
+        </p>
+
+        <p>Fecha de consulta:
+            <span th:text="${#temporals.format(consulta.fechaHora, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+
+        <a th:href="@{/pokemon/{id}(id=${consulta.pokemonId})}">
+            Ver detalles
+        </a>
+
+        <hr>
+
+    </div>
+
+    <div th:if="${totalPaginas > 0}">
+
+        <a th:if="${pagina > 0}"
+           th:href="@{/historial(pagina=${pagina - 1},nombre=${nombre},tipo=${tipo})}">
+            Anterior
+        </a>
+
+        <span th:text="${pagina + 1}"></span>
+
+        <a th:if="${pagina + 1 < totalPaginas}"
+           th:href="@{/historial(pagina=${pagina + 1},nombre=${nombre},tipo=${tipo})}">
+            Siguiente
+        </a>
+
+    </div>
+
+</body>
+</html>

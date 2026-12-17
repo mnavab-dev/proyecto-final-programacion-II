@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokédex</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
 
@@ -30,6 +30,16 @@
     </form>
 
     <p th:if="${error != null}" th:text="${error}"></p>
+
+    <h2>Resumen de actividad</h2>
+
+    <p>Pokémon favoritos:
+        <span th:text="${totalFavoritos}"></span>
+    </p>
+
+    <p>Consultas realizadas:
+        <span th:text="${totalConsultas}"></span>
+    </p>
 
 </body>
 </html>

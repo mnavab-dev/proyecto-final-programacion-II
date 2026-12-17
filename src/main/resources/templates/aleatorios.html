@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta aleatoria</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <h1>Consulta aleatoria de Pokémon</h1>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+    <form th:action="@{/aleatorios}" method="get">
+
+        <label for="tipo">Seleccione un tipo:</label>
+
+        <select id="tipo" name="tipo" required>
+
+            <option value="">Seleccione</option>
+            <option value="normal" th:selected="${tipo == 'normal'}">Normal</option>
+            <option value="fire" th:selected="${tipo == 'fire'}">Fuego</option>
+            <option value="water" th:selected="${tipo == 'water'}">Agua</option>
+            <option value="electric" th:selected="${tipo == 'electric'}">Eléctrico</option>
+            <option value="grass" th:selected="${tipo == 'grass'}">Planta</option>
+            <option value="ice" th:selected="${tipo == 'ice'}">Hielo</option>
+            <option value="fighting" th:selected="${tipo == 'fighting'}">Lucha</option>
+            <option value="poison" th:selected="${tipo == 'poison'}">Veneno</option>
+            <option value="ground" th:selected="${tipo == 'ground'}">Tierra</option>
+            <option value="flying" th:selected="${tipo == 'flying'}">Volador</option>
+            <option value="psychic" th:selected="${tipo == 'psychic'}">Psíquico</option>
+            <option value="bug" th:selected="${tipo == 'bug'}">Bicho</option>
+            <option value="rock" th:selected="${tipo == 'rock'}">Roca</option>
+            <option value="ghost" th:selected="${tipo == 'ghost'}">Fantasma</option>
+            <option value="dragon" th:selected="${tipo == 'dragon'}">Dragón</option>
+            <option value="dark" th:selected="${tipo == 'dark'}">Siniestro</option>
+            <option value="steel" th:selected="${tipo == 'steel'}">Acero</option>
+            <option value="fairy" th:selected="${tipo == 'fairy'}">Hada</option>
+
+        </select>
+
+        <button type="submit">Generar Pokémon</button>
+
+    </form>
+
+    <p th:if="${mensaje != null}" th:text="${mensaje}"></p>
+
+    <section th:if="${pokemones != null}">
+
+        <h2>Resultados</h2>
+
+        <p>Cantidad: <span th:text="${pokemones.size()}"></span></p>
+
+        <div th:each="pokemon : ${pokemones}">
+
+            <h2 th:text="${pokemon.nombre}"></h2>
+
+            <p>Número: <span th:text="${pokemon.id}"></span></p>
+
+            <img th:if="${pokemon.imagen != null}"
+                 th:src="${pokemon.imagen}"
+                 th:alt="${pokemon.nombre}"
+                 width="120">
+
+            <p>Tipos:</p>
+
+            <ul>
+                <li th:each="tipoPokemon : ${pokemon.tipos}"
+                    th:text="${tipoPokemon}"></li>
+            </ul>
+
+            <a th:href="@{/pokemon/{id}(id=${pokemon.id})}">
+                Ver detalles
+            </a>
+
+            <hr>
+
+        </div>
+
+        <a th:href="@{/aleatorios(tipo=${tipo})}">
+            Generar otra selección
+        </a>
+
+    </section>
+
+</body>
+</html>

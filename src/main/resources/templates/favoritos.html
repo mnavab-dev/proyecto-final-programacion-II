@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon favoritos</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <h1>Pokémon favoritos</h1>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+    <p th:if="${favoritos.isEmpty()}">
+        No tienes Pokémon favoritos.
+    </p>
+
+    <div th:each="favorito : ${favoritos}">
+
+        <h2 th:text="${favorito.nombre}"></h2>
+
+        <p>Número: <span th:text="${favorito.pokemonId}"></span></p>
+
+        <img th:if="${favorito.imagen != null}"
+             th:src="${favorito.imagen}"
+             th:alt="${favorito.nombre}"
+             width="120">
+
+        <p>Tipos:</p>
+
+        <ul>
+            <li th:each="tipo : ${favorito.tipos}"
+                th:text="${tipo}"></li>
+        </ul>
+
+        <p>Fecha agregado:
+            <span th:text="${#temporals.format(favorito.fechaAgregado, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+
+        <a th:href="@{/pokemon/{id}(id=${favorito.pokemonId})}">
+            Ver detalles
+        </a>
+
+        <form th:action="@{/favoritos/eliminar/{id}(id=${favorito.id})}"
+              method="post"
+              onsubmit="return confirm('¿Desea eliminar este favorito?')">
+
+            <button type="submit">Eliminar</button>
+
+        </form>
+
+        <hr>
+
+    </div>
+
+</body>
+</html>

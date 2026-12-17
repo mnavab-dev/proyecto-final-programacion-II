@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explorar Pokémon</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
 
@@ -40,9 +40,34 @@
 
         </select>
 
-        <button type="submit">Filtrar</button>
+        <button type="submit">Filtrar por tipo</button>
 
     </form>
+
+    <form th:action="@{/explorar}" method="get">
+
+        <label for="generacion">Generación:</label>
+
+        <select id="generacion" name="generacion">
+
+            <option value="">Todas</option>
+            <option value="1" th:selected="${generacion == '1'}">Generación I</option>
+            <option value="2" th:selected="${generacion == '2'}">Generación II</option>
+            <option value="3" th:selected="${generacion == '3'}">Generación III</option>
+            <option value="4" th:selected="${generacion == '4'}">Generación IV</option>
+            <option value="5" th:selected="${generacion == '5'}">Generación V</option>
+            <option value="6" th:selected="${generacion == '6'}">Generación VI</option>
+            <option value="7" th:selected="${generacion == '7'}">Generación VII</option>
+            <option value="8" th:selected="${generacion == '8'}">Generación VIII</option>
+            <option value="9" th:selected="${generacion == '9'}">Generación IX</option>
+
+        </select>
+
+        <button type="submit">Filtrar por generación</button>
+
+    </form>
+
+    <a th:href="@{/explorar}">Limpiar filtros</a>
 
     <div th:each="pokemon : ${pokemones}">
 
@@ -75,14 +100,14 @@
     </p>
 
     <a th:if="${pagina > 0}"
-       th:href="@{/explorar(pagina=${pagina - 1},tipo=${tipo})}">
+       th:href="@{/explorar(pagina=${pagina - 1},tipo=${tipo},generacion=${generacion})}">
         Anterior
     </a>
 
     <span th:text="${pagina + 1}"></span>
 
     <a th:if="${pokemones.size() == 12}"
-       th:href="@{/explorar(pagina=${pagina + 1},tipo=${tipo})}">
+       th:href="@{/explorar(pagina=${pagina + 1},tipo=${tipo},generacion=${generacion})}">
         Siguiente
     </a>
 

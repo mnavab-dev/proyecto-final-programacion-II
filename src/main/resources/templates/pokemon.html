@@ -4,13 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokédex</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
 
     <a th:href="@{/}">Volver al inicio</a>
 
     <h1 th:text="${pokemon.nombre}"></h1>
+
+    <form th:action="@{/favoritos/agregar/{id}(id=${pokemon.id})}"
+      method="post">
+
+    <button type="submit">Agregar a favoritos</button>
+
+</form>
+
+<p th:if="${mensaje != null}" th:text="${mensaje}"></p>
 
     <p>Número: <span th:text="${pokemon.id}"></span></p>
 
