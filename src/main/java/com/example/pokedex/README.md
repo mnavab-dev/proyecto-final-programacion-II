@@ -50,3 +50,4 @@ Ingresar desde el navegador a:
 
 http://localhost:8080
 
+## Contiene capturas de funcionamiento
