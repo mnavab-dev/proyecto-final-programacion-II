@@ -45,7 +45,7 @@ La base de datos utilizada es ProyectoPrograII.
 ## Ejecución
 
 Ejecutar PokedexApplication.java desde Visual Studio Code
-o utilizar Maven:
+
 
 
 
